@@ -38,6 +38,7 @@
         <a href="#start">Get started</a>
         <a href="install-windows.html">Windows guide</a>
         <a href="https://github.com/Rob9zero9/BrigadeOS">GitHub</a>
+        <a href="https://www.youtube.com/@BrigadeOSapp">YouTube</a>
       </nav>
     </div>
   </header>
@@ -58,6 +59,23 @@
         <figure class="hero-shot">
           <img src="assets/screen-home.png" width="1367" height="891" alt="BrigadeOS home screen for Sample Kitchen, with buttons for Inventory, Recipe Manager, Cost Cards, Menu, Catering, Prime Cost and P&amp;L, Nutrition, and more">
         </figure>
+      </div>
+    </section>
+
+    <section class="section section-alt tour" id="tour">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Quick tour</p>
+          <h2>See it in 80 seconds</h2>
+          <p>Watch BrigadeOS cost a recipe, check food cost %, scale a batch, and more.</p>
+        </div>
+        <div class="tour-frame" id="tour-frame">
+          <button type="button" class="tour-play" data-embed="https://www.youtube-nocookie.com/embed/CLEmqnURVxw?autoplay=1" aria-label="Play the BrigadeOS quick tour video">
+            <img src="assets/tour-quick-tour-thumbnail.png" width="1280" height="720" alt="BrigadeOS quick tour video thumbnail: free recipe costing for real kitchens" decoding="async">
+            <span class="tour-play-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="tour-links"><a href="https://youtu.be/CLEmqnURVxw">Watch on YouTube</a> <span aria-hidden="true">&middot;</span> <a href="https://www.youtube.com/@BrigadeOSapp">BrigadeOS on YouTube</a></p>
       </div>
     </section>
 
@@ -198,10 +216,30 @@
         <li>Bugs and feedback: <a href="mailto:brigadeos.app@gmail.com">brigadeos.app@gmail.com</a></li>
         <li>X: <a href="https://x.com/BrigadeOSapp">@BrigadeOSapp</a></li>
         <li><a href="https://github.com/Rob9zero9/BrigadeOS">GitHub</a></li>
+        <li><a href="https://www.youtube.com/@BrigadeOSapp">YouTube</a></li>
       </ul>
       <p class="foot-note">Free and open source under the GNU General Public License v3.0 (GPLv3).</p>
       <p class="foot-credit">Cooked up by Robert &amp; Grok Bot</p>
     </div>
   </footer>
+  <script>
+    // Click-to-play: YouTube only loads after the visitor presses play.
+    (function () {
+      var frame = document.getElementById("tour-frame");
+      if (!frame) return;
+      var button = frame.querySelector(".tour-play");
+      if (!button) return;
+      button.addEventListener("click", function () {
+        var iframe = document.createElement("iframe");
+        iframe.src = button.getAttribute("data-embed");
+        iframe.title = "BrigadeOS Quick Tour: Free Recipe Costing Software for Real Kitchens";
+        iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+        iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+        iframe.setAttribute("allowfullscreen", "");
+        frame.replaceChildren(iframe);
+        iframe.focus();
+      });
+    })();
+  </script>
 </body>
 </html>
